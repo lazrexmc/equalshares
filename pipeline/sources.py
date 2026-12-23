@@ -18,7 +18,11 @@ import os
 
 # Every EDGAR request must carry a declared User-Agent (name + contact email).
 # Anonymous fetchers get HTTP 403 - verified live 2026-08-28 (DRYRUN_001 Part 2, B4).
-EDGAR_UA = "EqualShares/0.1 (lancemccarter1316@hotmail.com)"
+# The contact comes from the EDGAR_CONTACT environment variable, never from a file.
+EDGAR_CONTACT = os.environ.get("EDGAR_CONTACT", "").strip()
+EDGAR_UA = f"EqualShares/0.1 ({EDGAR_CONTACT})"
+EDGAR_CONTACT_HELP = ("EDGAR_CONTACT is not set. EDGAR requires a contact email in the User-Agent: "
+                      "set EDGAR_CONTACT to yours and run this again (README.md, How to run).")
 
 # Default EDGAR hosts. run_ingest.py accepts --base-url-data / --base-url-archives
 # overrides (the test seam for the outage gate: point both at an unreachable host

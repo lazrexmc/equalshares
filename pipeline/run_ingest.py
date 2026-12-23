@@ -45,7 +45,7 @@ if str(_PIPELINE_DIR) not in sys.path:
 import edgar_npx
 import store
 from sources import (CONFIG, DEFAULT_BASE_URL_ARCHIVES, DEFAULT_BASE_URL_DATA,
-                     SOURCES)
+                     EDGAR_CONTACT, EDGAR_CONTACT_HELP, SOURCES)
 
 REPO_ROOT = _PIPELINE_DIR.parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
@@ -292,6 +292,13 @@ def main():
     ap.add_argument("--db", default=str(REPO_ROOT / "data" / "rollcall.db"),
                     help="sqlite database path (default: data/rollcall.db)")
     args = ap.parse_args()
+
+    # Only EDGAR itself needs the contact: the outage gate (G3) points both hosts
+    # elsewhere and must still reach the real failure path, not this one.
+    if not EDGAR_CONTACT and (args.base_url_data == DEFAULT_BASE_URL_DATA or
+                              args.base_url_archives == DEFAULT_BASE_URL_ARCHIVES):
+        log(f"ERROR: {EDGAR_CONTACT_HELP}")
+        sys.exit(2)
 
     started = utcnow()
     log(f"run_ingest starting (db={args.db})")

@@ -86,9 +86,9 @@ punctuation, pointers, RESUME date, publication committed) and
   `docs/superpowers/specs/` as the standard asks.
 - **Instruments** - a claim checker and a deploy verifier are present. No RLS
   probe: nothing runs against a database in production (the Supabase draft is
-  unapplied by the owner's word, 2026-08-29). No PII guard: the repo has never
-  held contact data; the one email address is the User-Agent EDGAR requires,
-  in `pipeline/sources.py`, Lance's own.
+  unapplied by the owner's word, 2026-08-29). No PII guard: the repo
+  holds no contact data; the contact email in the User-Agent EDGAR requires is read
+  from the `EDGAR_CONTACT` environment variable (since 2026-12-23), never from a file.
 - **`CHATLOG.md` starts 2026-08-29.** The trail before that is the commit bodies;
   nothing is retyped.
 - **Rule 15 (plain ASCII punctuation)** is applied everywhere: documents, the

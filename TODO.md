@@ -7,7 +7,7 @@
 
 ## RESUME HERE
 
-**Live state as of 2026-09-06 16:03 CDT (from `date` on this machine). This block outranks every other document in this repo.**
+**Live state as of 2026-12-23 00:42 CST (from `date` on this machine). This block outranks every other document in this repo.**
 
 - **LIVE at https://equalshares.pages.dev/ - rung two, eight fund series on one page,** verified at the
   origin byte for byte (`tools/verify_deploy.py`, 44 markers). Rung three (a real reader) has not been
@@ -19,6 +19,9 @@
   Portfolio S&P 500, Fidelity 500 Index, T. Rowe Price Equity Index 500, Schwab S&P 500 Index, Growth
   Fund of America (Capital Group, active, the contrast). Every cell is that filing's own number;
   nothing is added across filings or categories (gate G8).
+- **2026-12-23: the EDGAR contact email moved out of the files.** Set `EDGAR_CONTACT` once on any machine
+  before `run_ingest.py` or `tools/verify_receipts.py`; both stop and say so when it is missing. The
+  header keeps its form. Nothing under `site/` changed and no `engine_run_id` rotated.
 - **2026-09-06: half the row receipts were 404s wearing a 200, fixed and live.** EDGAR refuses to
   render documents above a size limit and answers HTTP 200 whose body is "XML input exceeds maximum
   allowed size" plus a 404 page. Four of eight filings (iShares 172 MB, Fidelity 132 MB, SPDR

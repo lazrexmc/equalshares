@@ -40,22 +40,25 @@ jobs:
       # GUARD FIRST - before checkout, before setup (trap 6.3: placed later it
       # burns ~40s per tick instead of ~2s).
       #
-      # WHY A GUARD WHEN NOTHING NEEDS GUARDING YET: the EDGAR fetch needs no
-      # secrets (only the declared User-Agent, which lives in code), and this
-      # run's only output destination is a build artifact - so today the guard
-      # has nothing to check and always reports configured=true. It exists
-      # anyway because (a) every later step already carries the if:, so when a
-      # push destination IS decided its secret check drops into this one step
-      # and an unconfigured repo skips GREEN with a notice instead of emailing
-      # failures every tick, and (b) this is the module's pattern demonstrated
-      # in place rather than re-derived later. Currently the job just runs
-      # ingest -> extract -> export -> checks and uploads site/data as a build
-      # artifact.
+      # WHAT IT GUARDS: the EDGAR fetch needs one value, the contact email for
+      # the declared User-Agent, held as the repository secret EDGAR_CONTACT so
+      # it is in no file and masked in the public run log. Every later step
+      # carries the if:, so when a push destination IS decided its secret check
+      # drops into this one step too, and an unconfigured repo skips GREEN with
+      # a notice instead of emailing failures every tick. Currently the job just
+      # runs ingest -> extract -> export -> checks and uploads site/data as a
+      # build artifact.
       - name: Check setup
         id: cfg
+        env:
+          EDGAR_CONTACT: ${{ secrets.EDGAR_CONTACT }}
         run: |
-          echo "configured=true" >> "$GITHUB_OUTPUT"
-          echo "::notice title=Setup::No secrets are required for the EDGAR fetch. When a push destination for site/data is added, this guard will check its secret and skip green when it is absent - that skip is NOT a failure."
+          if [ -n "$EDGAR_CONTACT" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Setup::The repository secret EDGAR_CONTACT is not set, so nothing was fetched. Add it under Settings, Secrets and variables, Actions. This skip is NOT a failure."
+          fi
 
       - uses: actions/checkout@v5
         if: steps.cfg.outputs.configured == 'true'
@@ -71,6 +74,8 @@ jobs:
       # a dead source must never look like a quiet day.
       - name: Ingest (fetch EDGAR, store raw)
         if: steps.cfg.outputs.configured == 'true'
+        env:
+          EDGAR_CONTACT: ${{ secrets.EDGAR_CONTACT }}
         run: python pipeline/run_ingest.py
 
       - name: Extract (raw -> vote_records, provenance-stamped)

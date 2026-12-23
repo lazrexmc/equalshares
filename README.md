@@ -3,7 +3,8 @@
 How funds actually voted, per category, with receipts: one page per fund series
 from its Form N-PX filing, and the same category side by side across funds.
 Published as a static site. **The first build run THROUGH RapidForge**
-(F:/RapidForge) - its modules decided this shape; this repo is the test of them.
+(a separate repo that holds the build method; every `F:/RapidForge` path in these
+documents points into it) - its modules decided this shape; this repo is the test of them.
 
 - First filing (Build 001): VANGUARD INDEX FUNDS, CIK 0000036405, accession
   0001104659-26-102001, period 2026-06-30, filed 2026-08-27 (series Vanguard
@@ -72,9 +73,13 @@ registry entries can poison .json into text/plain and serve a silently blank
 page) and it serves the SAME security headers as production by parsing
 site/_headers - a bare `python -m http.server` does neither.
 
-EDGAR requires a declared User-Agent (in code: `EqualShares/0.1
-(lancemccarter1316@hotmail.com)`) and >= 0.5s between requests - anonymous
-fetchers get HTTP 403. `data/` is local working state (raw files run to ~20MB);
+EDGAR requires a declared User-Agent with a contact email, and >= 0.5s between
+requests - anonymous fetchers get HTTP 403. Before step 1, put yours in the
+`EDGAR_CONTACT` environment variable (Windows: `setx EDGAR_CONTACT "you@example.com"`,
+then open a new terminal; macOS/Linux: `export EDGAR_CONTACT="you@example.com"`).
+It is sent as `EqualShares/0.1 (you@example.com)`.
+
+`data/` is local working state (raw files run to ~20MB);
 keep it out of git.
 
 ## Acceptance gates (`pipeline/checks.py`)

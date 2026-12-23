@@ -33,7 +33,8 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DATA = ROOT / "site" / "data"
-UA = "EqualShares/0.1 (lancemccarter1316@hotmail.com)"
+sys.path.insert(0, str(ROOT / "pipeline"))
+from sources import EDGAR_CONTACT, EDGAR_CONTACT_HELP, EDGAR_UA as UA  # noqa: E402
 DELAY = 0.6                      # EDGAR politeness floor is 0.5s
 TOO_LARGE = "XML input exceeds maximum allowed size"
 
@@ -66,6 +67,9 @@ def main():
     ap = argparse.ArgumentParser(description="every published receipt must render, not merely resolve")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    if not EDGAR_CONTACT:
+        print(EDGAR_CONTACT_HELP)
+        return 1
 
     index_path = SITE_DATA / "index.json"
     if not index_path.exists():

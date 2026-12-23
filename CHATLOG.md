@@ -105,7 +105,7 @@ existence). No change to this repo.
 **rapidforge-79 (relayed):** the deposit is committed at RapidForge `e20ddbf` (verified here with
 `git log -1 e20ddbf` in F:/RapidForge: verify-deploy module, the four sweep units, the fingerprint
 trap). Closes the "uncommitted there" note above. Roster now nine sessions with `duarte-izer-58`
-(repo: `C:\Users\lance\OneDrive\Desktop\Family\Lance\LLM Tools\Duarte-izer`; docs plus stdlib, no
+(repo: [local path removed 2026-12-23]; docs plus stdlib, no
 site, no database; it will read `tools/verify_claims.py` as its claim-checker exemplar). Context,
 no action here.
 
@@ -820,3 +820,11 @@ voted AGAINST" is false (Fidelity voted FOR 34 of 340), while the true and stron
 **Live, 2026-09-06 12:13 CDT (clock):** commit `11ef49f`, pushed and confirmed at the remote; `verify_deploy` at 12:13 CDT, 44 markers DEPLOYED; `verify_receipts` 24 of 24 render. Every row receipt on the site now opens something that exists.
 
 **Session end, 2026-09-06 16:03 CDT (clock).** Lance: "I need to shutdown and walk away." RESUME brought current so a cold session reads today, not 09-03; C6 (currency) green. Everything pushed and confirmed at the remote. Nothing running: no background task, no cron, no local server. Open and owned here: the G9 freshness gap (a new filing next August expires the site with every gate still green), EventFinds atomic write for the exporter, round four (the one sentence for Lance), and `docs/FINDINGS.md` unpublished pending a re-derive on the live page.
+
+**Contact email and a local path taken out of the files, 2026-12-23 00:42 CST (clock).** The User-Agent contact now
+comes from the `EDGAR_CONTACT` environment variable (`pipeline/sources.py`), and `run_ingest.py` and
+`tools/verify_receipts.py` stop with instructions when it is unset; the header keeps its
+form. One folder path in the 2026-08-29 entry above is replaced by a dated marker: the one
+exception to append-only in this file, made because it was personal, and recorded here. `REBUILD.md`
+brought to current fact (public repo, 122 publication files, eleven gates). Not touched: `site/`, the
+published numbers, the four fingerprinted pipeline files, and git history.
